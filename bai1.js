@@ -47,3 +47,31 @@ const finalCheck = products
     .filter(p => p.isAvailable && p.quantity > 0)
     .map(p => p.name);
 console.log("Câu 10 - SP đang bán & còn hàng:", finalCheck);
+
+function renderUI() {
+    const tableBody = document.getElementById('product-table');
+    const totalValueEl = document.getElementById('total-value');
+    const expensiveEl = document.getElementById('expensive-check');
+    const accEl = document.getElementById('acc-check');
+    const availableList = document.getElementById('available-list');
+
+    tableBody.innerHTML = products.map(p => `
+        <tr>
+            <td>${p.id}</td>
+            <td>${p.name}</td>
+            <td>${p.price.toLocaleString()}</td>
+            <td>${p.quantity}</td>
+            <td><span class="badge bg-secondary">${p.category}</span></td>
+            <td>${p.isAvailable ? '<span class="text-success">✔ Đang bán</span>' : '<span class="text-danger">✘ Ngừng bán</span>'}</td>
+        </tr>
+    `).join('');
+
+    totalValueEl.innerText = totalValue.toLocaleString();
+
+    expensiveEl.innerHTML = hasExpensive ? '<b class="text-success">Có</b>' : 'Không';
+    accEl.innerHTML = allAccAvailable ? '<b class="text-success">Đã sẵn sàng</b>' : 'Chưa sẵn sàng';
+
+    availableList.innerHTML = finalCheck.map(name => `<li>${name}</li>`).join('');
+}
+
+document.addEventListener('DOMContentLoaded', renderUI);
